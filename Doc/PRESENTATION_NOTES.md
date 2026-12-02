@@ -2,7 +2,7 @@
 
 ## Show the repository README
 
-Start with the title and question, then Method. Scroll to Working Prototype to show the result table or animation. The professor allows only the GitHub repository; the full Word plan is supporting documentation, not a slide deck. Choose one visual rather than trying to explain every graph.
+Follow Problem, Method, Current Progress, and Expected Outcomes; then show the Prototype Preview animation if time permits. The professor allows only the GitHub repository; the full Word plan is supporting documentation, not a slide deck. Choose one visual rather than trying to explain every graph.
 
 ## Approximately one minute
 
@@ -36,4 +36,4 @@ Practice once with a timer and stay within one minute.
 
 ## Before class
 
-Run the README commands and rehearse the script. Check repository accessibility. Local changes must be synchronized by the user before the professor can see them on GitHub; synchronization is separate from this local preparation.
+Check the README and preview animation, rehearse the script, and confirm repository accessibility. Local changes must be synchronized by the user before the professor can see them on GitHub; synchronization is separate from this local preparation.
