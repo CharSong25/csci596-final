@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "vmd_atom_frame_states_checked": 19440,
+  "max_position_error_angstrom": 9.534315630332912e-07,
+  "max_user_energy_error_LJ": 1.6252646695136264e-07,
+  "display_frames": 60,
+  "fps": 10,
+  "duration_seconds": 6,
+  "renderer": "VMD 1.9.3 TachyonInternal, 400x400 per panel",
+  "geometry": "All scientific panels are unchanged VMD renders; composition adds labels and dividers only",
+  "decode_check": "FFmpeg decoded complete MP4 without errors",
+  "sha256": {
+    "sampling_comparison.gif": "615ad0718bcf1719da2c1fc76c4aa28443a05351aaaa30737c06d2959db7d22c",
+    "sampling_comparison.mp4": "2fb647f5aaf9f1a7f1beb4fe4a894309b55a95d6ab773026c4a38e4b1e3f761c",
+    "comparison_poster.png": "2bcbeaeb115e4628179ceffda2c56c3d14eb558593db7c2f7f9c7b5c67a561d8"
+  }
+}

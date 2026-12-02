@@ -1,0 +1,11 @@
+{
+  "cells": [3, 3, 3],
+  "density": 0.8,
+  "initial_temperature": 1.0,
+  "dt": 0.005,
+  "steps": 5000,
+  "analysis_start_step": 1000,
+  "seeds": [13597, 27011, 5783],
+  "intervals": [1, 5, 10, 25, 50, 100],
+  "note": "108-atom presentation prototype; analysis window is exploratory, not demonstrated equilibrium"
+}

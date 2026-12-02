@@ -9,7 +9,15 @@
 
 `src/baseline/md.c` and `src/baseline/md.h` are copied **without modifications** from the instructor-provided HW7 package. They are baseline code, not original project work. Original comments are retained; no new license is asserted for supplied materials.
 
-New work currently consists of pilot analysis, tests, execution scripts, and project documentation. Per-atom exports, full interval/offset evaluation, figures, and VMD comparisons are planned.
+New work now includes the per-atom export wrapper, seed control, interval/offset analysis, validation, scientific figures, VMD scalar-color scripts, video assembly, tests, and project documentation. `src/md_export.c` includes the intact course functions and provides a new entry point; force, integration, and boundary routines remain supplied course code. The planned larger 256-atom final study and timestep sensitivity checks are pending.
+
+## Per-atom prototype
+
+The current prototype uses 108 atoms, 5001 reference frames per seed, three seeds, six intervals, and up to three offsets (48 conditions). Position, velocity, and energy are exported at complete integration steps. Results and exact validation diagnostics are in `results/prototype/`.
+
+The analysis window is exploratory. Holding the last saved value defines the time-series error; changing the reconstruction strategy could change that metric. Peak percentiles are computed across atoms within each condition and then averaged. Actual sampled binary file sizes are measured; buffered read/write timing includes OS caching and is not a force-kernel speedup measurement.
+
+Scientific image panels are rendered by VMD 1.9.3 TachyonInternal, not painted by the composition code. Pillow adds labels and dividers, and FFmpeg encodes the MP4. Dynamic energy values and coordinates were round-tripped from VMD for validation. GIF and MP4 compression are presentation formats, not numerical data.
 
 ## Recorded pilot
 

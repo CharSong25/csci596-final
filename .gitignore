@@ -10,3 +10,4 @@ renders/
 tmp/
 results/fresh_pilot/
 results/baseline_stdout.txt
+.venv/

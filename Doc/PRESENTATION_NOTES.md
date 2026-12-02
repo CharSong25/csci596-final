@@ -2,11 +2,11 @@
 
 ## Show the repository README
 
-Start with the title, question, Method, and Expected Results. If time remains, scroll to Current Progress. The professor allows only the GitHub repository; the full Word plan is supporting documentation, not a slide deck.
+Start with the title and question, then Method. Scroll to Working Prototype to show the result table or animation. The professor allows only the GitHub repository; the full Word plan is supporting documentation, not a slide deck. Choose one visual rather than trying to explain every graph.
 
 ## Approximately one minute
 
-> Hi, I’m Char Song. My project builds on the kinetic-energy coloring idea from Assignment 7. I want to understand how often we should save an MD trajectory. Saving fewer snapshots reduces data, but may hide fast changes. I will use the course MD code to generate a dense reference and compare sampling intervals while keeping the integration timestep fixed. My programs will measure missed kinetic-energy peaks, statistical deviations, and data size, and use VMD animations to show the differences. So far, the baseline runs locally and a small temperature pilot is reproducible. Next, I will implement per-atom measurements and compare multiple seeds and offsets.
+> Hi, I’m Char Song. My project extends Assignment 7 by studying how often we should save an MD trajectory. Saving fewer snapshots reduces data but can hide fast changes. I have built a prototype using 108 atoms, three random seeds, and 48 sampling conditions, with a fixed integration timestep. I measure kinetic-energy errors, missed peaks, and actual file sizes. These VMD panels show the same simulation through different output intervals. Early results show that average energy can stay close while individual peaks are underestimated. Next, I will expand to 256 atoms and check timestep sensitivity before completing the final report.
 
 Practice once with a timer and stay within one minute.
 
@@ -16,9 +16,9 @@ Practice once with a timer and stay within one minute.
 
 方法：同一条模拟、固定积分步长，只改变保存间隔；比较峰值、统计量和数据量。
 
-当前：原始模拟可在本机运行，已有可复现的全局温度小实验。
+当前：108 原子、3 个种子、48 组条件的逐原子实验已完成，并有实际 VMD 对照动画。
 
-下一步：逐原子动能输出、多个种子和偏移，以及 VMD 对照动画。
+下一步：扩展到 256 原子，检查积分步长敏感性，完善最终报告。
 
 ## Likely questions
 
@@ -26,9 +26,11 @@ Practice once with a timer and stay within one minute.
 
 **Are you changing the timestep?** No. Each seed uses one fixed-timestep reference trajectory; I subsample its saved states afterward.
 
-**What is completed?** The baseline compiles and runs. Included output reproduces the small global-temperature pilot. Per-atom evaluation and VMD comparisons are still planned.
+**What is completed?** A 108-atom per-atom export/analysis prototype, 3 seeds and 48 sampling conditions, actual file-size measurements, scientific plots, and a 6-second VMD comparison. The earlier global-temperature pilot is also retained.
 
-**Does the pilot establish your final result?** No. It uses one rounded global-temperature record and motivates checking several metrics, seeds, and offsets.
+**Are these final results?** They are measured prototype results, limited to a small system and exploratory time window. The 256-atom study and timestep checks remain pending.
+
+**What does the 50% peak number mean?** For each condition, compute each atom’s relative peak shortfall and take the 90th percentile across atoms; then average across seeds/offsets. It does not mean half the events were missed.
 
 **Will the simulation run faster?** Main measurements concern saved data and downstream processing; offline sampling does not reduce reference force computations.
 
