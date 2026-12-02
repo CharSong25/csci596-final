@@ -18,7 +18,15 @@ A working **108-atom prototype** covers **3 random seeds and 48 sampling conditi
 
 ## Expected Outcomes
 
-An accuracy-versus-storage comparison and a reproducible visualization workflow. Next steps are the **256-atom study**, timestep sensitivity checks, and the final report.
+An accuracy-versus-storage comparison, guidance for choosing an output interval for **mean energy versus individual peaks**, and a reproducible visualization workflow. Recommendations will be limited to the tested conditions.
+
+## Planned Final Study
+
+- Expand to **256 atoms** and check timestep sensitivity, matching output intervals in **physical simulation time** across timesteps.
+- At the **same saved snapshots and storage budget**, compare holding the latest saved kinetic-energy value with linear interpolation between saved values. This tests how reconstruction choice affects error under sparse sampling.
+- Identify output intervals that meet stated error tolerances for mean energy and per-atom peaks, then document the tradeoffs and limitations in the final report.
+
+These extensions are planned; the results below describe the current prototype.
 
 ## Prototype Preview
 

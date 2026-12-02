@@ -6,9 +6,11 @@ Follow Problem, Method, Current Progress, and Expected Outcomes; then show the P
 
 ## Approximately one minute
 
-> Hi, I’m Char Song. My project extends Assignment 7 by studying how often we should save an MD trajectory. Saving fewer snapshots reduces data but can hide fast changes. I have built a prototype using 108 atoms, three random seeds, and 48 sampling conditions, with a fixed integration timestep. I measure kinetic-energy errors, missed peaks, and actual file sizes. These VMD panels show the same simulation through different output intervals. Early results show that average energy can stay close while individual peaks are underestimated. Next, I will expand to 256 atoms and check timestep sensitivity before completing the final report.
+> Hi, I’m Char Song. My project asks how often we should save a molecular dynamics trajectory. Saving fewer snapshots reduces data size, but can hide fast changes in atomic kinetic energy. Building on Assignment 7, I keep the integration timestep fixed and compare different output intervals from the same trajectory. My prototype uses 108 atoms, three random seeds, and 48 sampling conditions. Early results show that average energy can stay close while individual peaks are underestimated. This VMD animation shows the same simulation at three output intervals. Next, I’ll expand to 256 atoms and check timestep sensitivity. Thank you.
 
-Practice once with a timer and stay within one minute.
+Approximately 100 written words; allow about 55–65 seconds at a clear pace, including saying the numbers. Rehearse with a timer.
+
+README cues: title and Problem for the opening; Method for the fixed-timestep comparison; Current Progress for the prototype; Prototype Preview for the animation. Mention the next steps while the animation remains visible. Do not read the README word for word.
 
 ## 中文理解
 
