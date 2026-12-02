@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.py[cod]
+*.obj
+*.exe
+*.pdb
+~$*
+data/raw/
+renders/
+tmp/
+results/fresh_pilot/
+results/baseline_stdout.txt
