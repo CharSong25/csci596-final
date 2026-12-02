@@ -64,28 +64,6 @@ The 6-second preview uses genuine VMD renders of seed 13597 over simulation time
 
 See [full prototype results and limitations](results/prototype/README.md), [configuration-wise metrics](results/prototype/metrics.csv), and [animation audit](results/prototype/animation_validation.json).
 
-### Reproduce the Per-Atom Prototype
-
-Install Python dependencies, then build/run on Windows with MSVC:
-
-```powershell
-python -m pip install -r requirements.txt
-./scripts/build_export.ps1
-python scripts/run_prototype.py
-python -m unittest discover -s tests -v
-```
-
-On Linux/macOS, build the exporter with `cc -O2 src/md_export.c -o build/md_export -lm` after creating `build/`, then use `python scripts/run_prototype.py --exe build/md_export`.
-
-For animation, install VMD 1.9.3 and FFmpeg. On Windows:
-
-```powershell
-./scripts/render_prototype.ps1 -VmdExe "C:/path/to/VMD/vmd.exe"
-python scripts/package_animation.py --ffmpeg "C:/path/to/ffmpeg.exe"
-```
-
-Replace those two paths with installed executables. On the development machine the renderer can locate the existing HW7 VMD package automatically. Raw trajectory files and intermediate renders are ignored by Git and regenerated locally. The compact results and final media are included.
-
 ## Earlier Global-Temperature Pilot
 
 The original course C program has been compiled and run locally. This pilot subsamples its **global-temperature output** over reduced time **5–25**, from the same reference record. It is **not yet the per-atom kinetic-energy experiment**.
@@ -99,35 +77,6 @@ The original course C program has been compiled and run locally. This pilot subs
 This example motivates the question: **a small mean deviation can coexist with a larger missed peak**. One seed and rounded stdout do not establish equilibration, per-atom accuracy, or a general sampling rule. Actual trajectory bytes remain a planned measurement; sample count alone is not storage cost.
 
 **Next for the final study:** increase to 256 atoms, check timestep sensitivity and additional conditions, and refine cost measurements. The original temperature pilot remains as a separate small reproducibility example.
-
-## Reproduce the Pilot
-
-From the repository root, using Python 3.9 or later (standard library only):
-
-```bash
-python scripts/analyze_pilot.py
-python -m unittest discover -s tests -p test_pilot.py -v
-```
-
-This analyzes the included [recorded output](examples/pilot/108_atoms_stdout.txt) and writes [JSON](results/pilot_metrics.json) and [CSV](results/pilot_metrics.csv). This small pilot needs no GPU, cluster login, VMD, or plotting package.
-
-Generate fresh output on Windows with MSVC Build Tools installed:
-
-```powershell
-./scripts/run_baseline.ps1
-python scripts/analyze_pilot.py --input results/baseline_stdout.txt --output-dir results/fresh_pilot
-```
-
-Or on Linux/macOS with a C compiler:
-
-```bash
-mkdir -p build
-cc -O2 src/baseline/md.c -o build/md_baseline -lm
-./build/md_baseline < examples/pilot/md.in > results/baseline_stdout.txt
-python scripts/analyze_pilot.py --input results/baseline_stdout.txt --output-dir results/fresh_pilot
-```
-
-Fresh output may differ in its last digits across compilers. The included record is from November 18, 2026. Its analysis window is exploratory, not proof of equilibrium.
 
 ## Repository Guide
 
