@@ -8,13 +8,19 @@ This project extends the **kinetic-energy coloring idea in Assignment 7** with a
 
 > How much kinetic-energy information do we lose when saving fewer MD snapshots, and how much data can we save?
 
-**Stage:** working presentation prototype. Professor Nakano approved the topic on November 18. Real per-atom data, **3 random seeds, 48 sampling conditions, scientific plots, and a VMD comparison animation** are now available. This is the 108-atom prototype; the planned 256-atom final study is still in progress.
+Professor Nakano approved the topic on November 18. The **108-atom presentation prototype** has 3 random seeds, 48 sampling conditions, scientific plots, and a VMD comparison animation. The separate [256-atom experiment](../results/final_sampling_tradeoff_v1/full/README.md) completed all 96 planned sampling conditions.
 
 ## Problem
 
 Dense trajectory output preserves rapid changes but produces more data. Coarse output may preserve an average while missing short-lived peaks. I will measure these effects rather than judge sampling quality only by animation smoothness.
 
+The goal is to quantify information loss and storage savings so users can choose a saving interval according to their own accuracy requirements. There is no project-wide pass/fail percentage for scientific accuracy. The main evidence will be continuous error-versus-storage curves and variability across seeds and sampling offsets; any illustrative user tolerance must be labeled as an assumption and must not be chosen to make a configuration pass.
+
 ## Method
+
+The [final study protocol](FINAL_STUDY_PROTOCOL.md) and [configuration](../configs/final_study.json) specify the 256-atom experiment, including the common window, metric formulas, and storage accounting. The tables on this page summarize the earlier presentation prototype.
+
+The final hold/interpolation analysis and schedule validation are implemented in [final_analysis.py](../scripts/final_analysis.py). All 26 tests pass, and selected real prototype metrics agree with the earlier analysis. The [full 256-atom run](../results/final_sampling_tradeoff_v1/full/README.md) includes three seeds and two timesteps.
 
 1. Use the course Lennard-Jones MD code to record a dense reference trajectory, including positions, velocities, atom IDs, and simulation time.
 2. Keep the **integration timestep fixed** and subsample the **same trajectory** every **1, 5, 10, 25, 50, or 100 steps**.
@@ -27,9 +33,10 @@ The initial system is 108 atoms for debugging and approximately 256 atoms for th
 
 - Tables and plots of **accuracy versus data size**.
 - Evidence about whether means and peaks require different sampling densities.
+- A matched-storage comparison of last-saved-value hold and linear interpolation, with timestep sensitivity checked at matched physical output intervals in the 256-atom study.
 - A short VMD comparison animation and a reproducible methods/results report.
 
-Prototype versions of these outputs are available below. Final validation and the larger study remain pending; no universal best interval or performance improvement is assumed.
+Prototype versions of the visualizations are available below. The larger study's measurements and validation are in the [full results](../results/final_sampling_tradeoff_v1/full/README.md). The measured tradeoffs apply to the tested conditions.
 
 ## Working Prototype: Real Per-Atom Results
 
@@ -76,7 +83,7 @@ The original course C program has been compiled and run locally. This pilot subs
 
 This example motivates the question: **a small mean deviation can coexist with a larger missed peak**. One seed and rounded stdout do not establish equilibration, per-atom accuracy, or a general sampling rule. Actual trajectory bytes remain a planned measurement; sample count alone is not storage cost.
 
-**Next for the final study:** increase to 256 atoms, check timestep sensitivity and additional conditions, and refine cost measurements. The original temperature pilot remains as a separate small reproducibility example.
+The original temperature pilot is a separate reproducibility example. The full experiment measures actual trajectory file sizes and checks timestep sensitivity with 256 atoms.
 
 ## Repository Guide
 

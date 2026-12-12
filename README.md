@@ -2,36 +2,35 @@
 
 **Char Song — CSCI 596 Final Project**
 
-## Problem
+How much kinetic-energy information do we lose when we save fewer molecular dynamics snapshots? In the **256-atom Lennard-Jones study**, saving every 100 integration steps at the main timestep reduced trajectory storage by **98.99%** relative to saving every step. The relative error in mean kinetic energy was **0.2882%**, and the P90 of per-atom peak shortfalls averaged **51.33%**.
 
-Saving fewer MD snapshots reduces data size, but may hide rapid changes in atomic kinetic energy. How much information is lost as we save less frequently?
+[Full results and figures](results/final_sampling_tradeoff_v1/full/README.md) · [Metrics CSV](results/final_sampling_tradeoff_v1/full/metrics.csv) · [Reproduce the study](Doc/FINAL_STUDY_PROTOCOL.md#running-the-study) · [VMD animation](#256-atom-vmd-animation)
 
-## Method
+## Results
 
-- Extend the **HW7 kinetic-energy coloring** idea using the course Lennard-Jones MD code.
-- Keep the **integration timestep fixed** and compare different output intervals from the **same trajectory**.
-- Measure energy errors, missed peaks, and file size; illustrate differences with **VMD animations** using a consistent color scale.
+| Save every | Storage saved | Mean kinetic-energy error | Peak shortfall P90 | Hold RMSE (LJ) | Linear RMSE (LJ) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 steps | 90.00% | 0.0093% | 9.08% | 0.2970 | 0.0980 |
+| 100 steps | 98.99% | 0.2882% | 51.33% | 0.7780 | 0.6295 |
 
-## Current Progress
+![Mean-energy error and per-atom peak shortfall against measured trajectory size](assets/final_sampling_tradeoff_v1/sampling_storage_tradeoff.png)
 
-A working **108-atom prototype** covers **3 random seeds and 48 sampling conditions**. Initial results show that mean energy can remain close while individual peaks are underestimated. Numerical checks and a comparison animation are available.
+The table summarizes the main timestep (0.005 in reduced Lennard-Jones units). Each row averages offsets within each seed and then weights the three seeds equally. P90 summarizes the distribution of per-atom peak shortfalls within each condition before averaging. The shaded areas show the observed range across seeds and offsets.
 
-## Expected Outcomes
+Linear interpolation lowered the time-series RMSE in all 93 sparse conditions. Peak shortfall is measured directly from the saved snapshots. The strong loss of peak information persisted when the integration timestep was halved and the physical output intervals were held fixed. The results quantify the tradeoffs for the tested conditions. [Reconstruction and timestep figures](results/final_sampling_tradeoff_v1/full/README.md#figures)
 
-An accuracy-versus-storage comparison, guidance for choosing an output interval for **mean energy versus individual peaks**, and a reproducible visualization workflow. Recommendations will be limited to the tested conditions.
+## How the study works
 
-## Planned Final Study
+The project extends Assignment 7's kinetic-energy coloring idea. It uses the course Lennard-Jones solver to generate six dense reference trajectories from three seeds and two integration timesteps. It then subsamples each reference offline at matched physical output intervals and offsets, producing **96 sampling conditions**. Both reconstruction methods use the same saved energies, and each condition is scored against its own dense reference over LJ time 5–25. Storage is measured from the actual binary files.
 
-- Expand to **256 atoms** and check timestep sensitivity, matching output intervals in **physical simulation time** across timesteps.
-- At the **same saved snapshots and storage budget**, compare holding the latest saved kinetic-energy value with linear interpolation between saved values. This tests how reconstruction choice affects error under sparse sampling.
-- Identify output intervals that meet stated error tolerances for mean energy and per-atom peaks, then document the tradeoffs and limitations in the final report.
+The course code supplies the solver. This project adds per-atom export, sampling schedules, error and storage analysis, reconstruction, validation, and VMD visualization. [Experiment protocol](Doc/FINAL_STUDY_PROTOCOL.md) · [Configuration](configs/final_study.json) · [Sources and contributions](SOURCES.md)
 
-These extensions are planned; the results below describe the current prototype.
+## 256-Atom VMD Animation
 
-## Prototype Preview
+![256-atom simulation at three trajectory output intervals](assets/final_sampling_tradeoff_v1/sampling_comparison.gif)
 
-![Same simulation at three output intervals](assets/sampling_comparison.gif)
+The panels show the same trajectory from LJ time 5 to 7 (seed 13597, timestep 0.005), with snapshots saved every 1, 10, or 100 steps. They share one camera, kinetic-energy color scale, and timeline. Each panel holds the latest saved positions and energies until its next snapshot.
 
-Same camera, color scale, and display timeline; each panel holds its latest saved snapshot. These are preliminary results.
+[MP4](assets/final_sampling_tradeoff_v1/sampling_comparison.mp4) · [Animation validation](results/final_sampling_tradeoff_v1/full/animation_validation.json) · [Animation reproduction](Doc/FINAL_STUDY_PROTOCOL.md#reproducing-the-vmd-preview)
 
-[Detailed results and validation](Doc/PROJECT_DETAILS.md) · [Presentation notes](Doc/PRESENTATION_NOTES.md) · [Sources](SOURCES.md)
+The [108-atom presentation prototype](Doc/PROJECT_DETAILS.md) documents the preliminary experiments and validation.

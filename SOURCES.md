@@ -9,7 +9,7 @@
 
 `src/baseline/md.c` and `src/baseline/md.h` are copied **without modifications** from the instructor-provided HW7 package. They are baseline code, not original project work. Original comments are retained; no new license is asserted for supplied materials.
 
-New work now includes the per-atom export wrapper, seed control, interval/offset analysis, validation, scientific figures, VMD scalar-color scripts, video assembly, tests, and project documentation. `src/md_export.c` includes the intact course functions and provides a new entry point; force, integration, and boundary routines remain supplied course code. The planned larger 256-atom final study and timestep sensitivity checks are pending.
+New work includes the per-atom export wrapper, seed control, interval/offset analysis, hold and interpolation comparison, validation, scientific figures, VMD scalar-color scripts, video assembly, tests, and project documentation. `src/md_export.c` includes the intact course functions and provides a new entry point. The course code supplies the force, integration, and boundary routines. The [256-atom results](results/final_sampling_tradeoff_v1/full/README.md) include the timestep sensitivity checks.
 
 ## Per-atom prototype
 

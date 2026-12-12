@@ -8,17 +8,32 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from run_prototype import load_trajectory
+from run_final_study import sha256_file
 
 ROOT=Path(__file__).resolve().parents[1]
+
+
+def animation_paths(final, seed):
+    if final:
+        base = Path('final_sampling_tradeoff_v1')
+        return (ROOT/'data/raw'/base/'full'/f'main_seed_{seed}'/'dense.bin',
+                ROOT/'assets'/base, ROOT/'results'/base/'full'/'animation_validation.json')
+    return (ROOT/f'data/raw/prototype/seed_{seed}.bin',
+            ROOT/'assets', ROOT/'results/prototype/animation_validation.json')
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ffmpeg',type=Path,required=True)
+    parser.add_argument('--final', action='store_true', help='package the 256-atom final render')
     args=parser.parse_args()
-    folder=ROOT/'renders/prototype'
+    folder=ROOT/'renders'/('final_sampling_tradeoff_v1' if args.final else 'prototype')
     meta=json.loads((folder/'animation.json').read_text())
-    header,data=load_trajectory(ROOT/f'data/raw/prototype/seed_{meta["seed"]}.bin')
+    input_path, assets, report_path = animation_paths(args.final, meta['seed'])
+    source_hash = sha256_file(input_path)
+    if args.final and source_hash != meta['reference_sha256']:
+        raise ValueError('Final trajectory differs from the prepared animation source')
+    header,data=load_trajectory(input_path)
     states=data[:,4:].reshape(header['frames'],header['atoms'],7)
     actual=np.loadtxt(folder/'vmd_audit.csv',delimiter=',',skiprows=1)
     assert actual.shape==(3*60*header['atoms'],7)
@@ -30,7 +45,7 @@ def main():
             position_error=max(position_error,float(np.max(np.abs(block[:,3:6]-states[step,:,:3]*3.4))))
             energy_error=max(energy_error,float(np.max(np.abs(block[:,6]-states[step,:,6]))))
     assert position_error<1e-5 and energy_error<1e-5
-    assets=ROOT/'assets'; assets.mkdir(exist_ok=True)
+    assets.mkdir(parents=True, exist_ok=True)
     frames=folder/'composite'; frames.mkdir(exist_ok=True)
     font_path=Path('C:/Windows/Fonts/arial.ttf')
     regular=ImageFont.truetype(str(font_path),18) if font_path.exists() else ImageFont.load_default()
@@ -55,15 +70,25 @@ def main():
     images[0].save(assets/'sampling_comparison.gif',save_all=True,append_images=images[1:],duration=100,loop=0,optimize=False)
     subprocess.run([str(args.ffmpeg),'-y','-loglevel','error','-framerate','10','-i',str(frames/'frame_%03d.png'),'-c:v','libx264','-pix_fmt','yuv420p','-crf','20',str(assets/'sampling_comparison.mp4')],check=True)
     subprocess.run([str(args.ffmpeg),'-v','error','-i',str(assets/'sampling_comparison.mp4'),'-f','null','-'],check=True,capture_output=True)
-    gif=Image.open(assets/'sampling_comparison.gif')
-    assert gif.n_frames==60
+    with Image.open(assets/'sampling_comparison.gif') as gif:
+        assert gif.n_frames==60
+        for frame in range(gif.n_frames):
+            gif.seek(frame)
+            gif.load()
     report={'status':'PASS','vmd_atom_frame_states_checked':len(actual),'max_position_error_angstrom':position_error,
             'max_user_energy_error_LJ':energy_error,'display_frames':60,'fps':10,'duration_seconds':6,
             'renderer':'VMD 1.9.3 TachyonInternal, 400x400 per panel',
             'geometry':'All scientific panels are unchanged VMD renders; composition adds labels and dividers only',
             'decode_check':'FFmpeg decoded complete MP4 without errors',
             'sha256':{name:hashlib.sha256((assets/name).read_bytes()).hexdigest() for name in ['sampling_comparison.gif','sampling_comparison.mp4','comparison_poster.png']}}
-    (ROOT/'results/prototype/animation_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+    if args.final:
+        report.update({
+            'atoms': header['atoms'], 'seed': header['seed'], 'dt': header['dt'],
+            'reference_sha256': source_hash,
+            'display_steps': meta['display_steps'], 'snapshot_steps': meta['snapshot_steps'],
+            'color_range_LJ': meta['color_range'],
+        })
+    report_path.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 
 

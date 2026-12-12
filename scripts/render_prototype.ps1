@@ -1,4 +1,4 @@
-param([string]$VmdExe)
+param([string]$VmdExe, [switch]$Final)
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if (-not $VmdExe) {
@@ -7,7 +7,8 @@ if (-not $VmdExe) {
 }
 if (-not (Test-Path -LiteralPath $VmdExe)) { throw 'Pass -VmdExe with the installed VMD executable path.' }
 $vmdHome = Split-Path -Parent $VmdExe
-$renderRoot = Join-Path $repoRoot 'renders/prototype'
+$renderName = if ($Final) { 'final_sampling_tradeoff_v1' } else { 'prototype' }
+$renderRoot = Join-Path $repoRoot "renders/$renderName"
 $meta = Get-Content -LiteralPath (Join-Path $renderRoot 'animation.json') -Raw | ConvertFrom-Json
 $env:VMDDIR = $vmdHome
 $env:TCL_LIBRARY = Join-Path $vmdHome 'scripts/tcl8.5'

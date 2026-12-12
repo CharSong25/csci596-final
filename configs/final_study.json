@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "study_id": "final_sampling_tradeoff_v1",
+  "units": "reduced_LJ",
+  "cells": [4, 4, 4],
+  "atoms": 256,
+  "density": 0.8,
+  "initial_temperature": 1.0,
+  "seeds": [13597, 27011, 5783],
+  "trajectory_start_time": 0.0,
+  "trajectory_end_time": 26.0,
+  "analysis_window": {
+    "start_time": 5.0,
+    "end_time": 25.0,
+    "endpoints": "inclusive",
+    "evaluation_grid": "each_reference_native_timestep",
+    "selection": "fixed_observation_window_not_claimed_equilibrium"
+  },
+  "reference_runs": [
+    {"role": "main", "dt": 0.005, "steps": 5200},
+    {"role": "timestep_sensitivity", "dt": 0.0025, "steps": 10400}
+  ],
+  "sampling_schedules": [
+    {"interval_time": 0.005, "offset_times": [0.0]},
+    {"interval_time": 0.025, "offset_times": [0.0, 0.01, 0.02]},
+    {"interval_time": 0.05, "offset_times": [0.0, 0.025, 0.045]},
+    {"interval_time": 0.125, "offset_times": [0.0, 0.06, 0.12]},
+    {"interval_time": 0.25, "offset_times": [0.0, 0.125, 0.245]},
+    {"interval_time": 0.5, "offset_times": [0.0, 0.25, 0.495]}
+  ],
+  "reconstruction": {
+    "methods": ["previous_value_hold", "linear_energy_interpolation"],
+    "quantity": "per_atom_kinetic_energy",
+    "mode": "offline",
+    "extrapolation": "forbidden",
+    "boundary_frames": "use_regular_schedule_only_charge_all_saved_frames"
+  },
+  "metrics": {
+    "sampling": ["sample_mean_relative_error", "peak_shortfall_median", "peak_shortfall_p90"],
+    "reconstruction": ["rmse_LJ", "nrmse_reference_std"],
+    "storage": ["reference_bytes", "sampled_bytes", "saved_frames", "storage_saved_fraction"],
+    "scientific_acceptance_thresholds": null
+  },
+  "storage_format": "mdts_f64_le_v1",
+  "storage_scope": "complete_regular_sample_files_over_time_0_to_26_including_header",
+  "aggregation": "offset_summary_within_seed_then_equal_weight_seed_summary_report_ranges",
+  "outputs": {
+    "raw_directory": "data/raw/final_sampling_tradeoff_v1",
+    "results_directory": "results/final_sampling_tradeoff_v1",
+    "assets_directory": "assets/final_sampling_tradeoff_v1"
+  },
+  "protocol": "Doc/FINAL_STUDY_PROTOCOL.md"
+}
