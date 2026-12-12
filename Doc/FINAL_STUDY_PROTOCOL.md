@@ -6,7 +6,7 @@ The [full 256-atom study](../results/final_sampling_tradeoff_v1/full/README.md) 
 
 ## Objective and scope
 
-Quantify information loss versus storage savings as trajectory output becomes less frequent, so users can choose an interval according to their own accuracy needs. Report continuous tradeoff curves, not a universal acceptable interval or a scientific pass/fail percentage. The previously discussed 1% and 10% examples are not adopted as acceptance criteria.
+The study reports how kinetic-energy errors and storage savings change with the trajectory output interval. Readers can use the tradeoff curves to choose an interval for their own accuracy needs. The study applies no universal pass/fail threshold.
 
 Retain the supplied Lennard-Jones force, integration, and periodic-boundary routines. Sampling operates on saved data and does not alter dynamics. This is an offline analysis of a fixed observation window, not a demonstration of thermal equilibrium or a new MD algorithm. The existing 108-atom prototype remains a separate preliminary result.
 

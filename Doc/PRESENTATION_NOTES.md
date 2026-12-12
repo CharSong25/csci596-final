@@ -1,5 +1,7 @@
 # December 2 Presentation Notes
 
+These notes record the December 2 walkthrough of the 108-atom prototype. The final study is complete, including the 256-atom runs and timestep comparison. See the [final results](../results/final_sampling_tradeoff_v1/full/README.md).
+
 ## Show the repository README
 
 Follow Problem, Method, Current Progress, and Expected Outcomes; then show the Prototype Preview animation if time permits. The professor allows only the GitHub repository; the full Word plan is supporting documentation, not a slide deck. Choose one visual rather than trying to explain every graph.
@@ -30,7 +32,7 @@ README cues: title and Problem for the opening; Method for the fixed-timestep co
 
 **What is completed?** A 108-atom per-atom export/analysis prototype, 3 seeds and 48 sampling conditions, actual file-size measurements, scientific plots, and a 6-second VMD comparison. The earlier global-temperature pilot is also retained.
 
-**Are these final results?** They are measured prototype results, limited to a small system and exploratory time window. The 256-atom study and timestep checks remain pending.
+**Were the results shown on December 2 final?** The presentation used measurements from the 108-atom prototype. The completed [256-atom study](../results/final_sampling_tradeoff_v1/full/README.md) reports the timestep comparison and full sampling results.
 
 **What does the 50% peak number mean?** For each condition, compute each atom’s relative peak shortfall and take the 90th percentile across atoms; then average across seeds/offsets. It does not mean half the events were missed.
 
