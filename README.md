@@ -14,9 +14,11 @@ How much kinetic-energy information do we lose when we save fewer molecular dyna
 | 10 steps | 7.13 | 90.00% | 0.0093% | 9.08% | 0.2970 | 0.0980 |
 | 100 steps | 0.72 | 98.99% | 0.2882% | 51.33% | 0.7780 | 0.6295 |
 
+Saving every 100 steps gave an average error of **0.2882%** in the system-wide mean. Across the tested seeds and offsets, the median error in individual atoms' time-averaged kinetic energies averaged **7.17%**. [Per-atom mean errors and offset checks](results/final_sampling_tradeoff_v1/full/README.md#supplementary-checks)
+
 ![Mean-energy error and per-atom peak shortfall against measured trajectory size](assets/final_sampling_tradeoff_v1/sampling_storage_tradeoff.png)
 
-The table summarizes the main timestep (0.005 in reduced Lennard-Jones units). Each row averages offsets within each seed and then weights the three seeds equally. The mean pools all atoms and recorded times. P90 summarizes per-atom peak shortfalls within each condition before averaging. The shaded areas show the observed range across seeds and offsets. [Per-atom mean errors and offset checks](results/final_sampling_tradeoff_v1/full/README.md#supplementary-checks)
+The table summarizes the main timestep (0.005 in reduced Lennard-Jones units). Each row averages offsets within each seed and then weights the three seeds equally. The mean pools all atoms and recorded times. P90 summarizes per-atom peak shortfalls within each condition before averaging. The shaded areas show the observed range across seeds and offsets.
 
 At the same storage cost, linear interpolation lowered RMSE by **67%** for the 10-step interval and **19%** for the 100-step interval. A peak between saved snapshots can still be missed entirely. [Single-atom example](results/final_sampling_tradeoff_v1/full/README.md#a-peak-between-saved-snapshots)
 
