@@ -122,12 +122,12 @@ Use a new label for each repeated run. The full matrix produces about 1.30 GiB o
 
 ## Reproducing the VMD preview
 
-With the default full-run outputs available and the Python dependencies installed, prepare the 256-atom trajectory excerpt, render it in VMD, and assemble and audit the animation. Pass the paths to your local VMD and FFmpeg executables.
+After generating the full run with label `local_full` in the previous section, use that same label for geometry preparation, VMD rendering, and animation assembly. Pass the paths to your local VMD and FFmpeg executables.
 
 ```powershell
-python scripts/prepare_final_animation.py
-./scripts/render_prototype.ps1 -Final -VmdExe 'C:/path/to/vmd.exe'
-python scripts/package_animation.py --final --ffmpeg 'C:/path/to/ffmpeg.exe'
+python scripts/prepare_final_animation.py --run-label local_full
+./scripts/render_prototype.ps1 -Final -RunLabel local_full -VmdExe 'C:/path/to/vmd.exe'
+python scripts/package_animation.py --final --run-label local_full --ffmpeg 'C:/path/to/ffmpeg.exe'
 ```
 
-Preparation verifies the dense reference against the full-study hash. The assembly step checks the coordinates and per-frame User-field energies imported into VMD and writes the GIF, MP4, still image, and validation record.
+Preparation verifies the dense reference against the hash in the selected run's summary. Assembly checks the coordinates and per-frame User-field energies imported into VMD. For `local_full`, the GIF, MP4, and still image go to `build/final_sampling_tradeoff_v1/local_full/animation/`. The validation record goes to `results/final_sampling_tradeoff_v1/local_full/animation_validation.json`. Replace `local_full` with your label in all three commands when reproducing a different run.

@@ -1,23 +1,24 @@
 """Audit VMD-imported states and assemble genuine rendered panels with labels."""
 import argparse
-import csv
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from prepare_final_animation import DEFAULT_RUN_LABEL, FINAL_STUDY, final_render_folder, parse_run_label
 from run_prototype import load_trajectory
 from run_final_study import sha256_file
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def animation_paths(final, seed):
+def animation_paths(final, seed, run_label=DEFAULT_RUN_LABEL):
     if final:
-        base = Path('final_sampling_tradeoff_v1')
-        return (ROOT/'data/raw'/base/'full'/f'main_seed_{seed}'/'dense.bin',
-                ROOT/'assets'/base, ROOT/'results'/base/'full'/'animation_validation.json')
+        assets = (ROOT/'assets'/FINAL_STUDY if run_label == DEFAULT_RUN_LABEL
+                  else ROOT/'build'/FINAL_STUDY/run_label/'animation')
+        return (ROOT/'data/raw'/FINAL_STUDY/run_label/f'main_seed_{seed}'/'dense.bin',
+                assets, ROOT/'results'/FINAL_STUDY/run_label/'animation_validation.json')
     return (ROOT/f'data/raw/prototype/seed_{seed}.bin',
             ROOT/'assets', ROOT/'results/prototype/animation_validation.json')
 
@@ -26,10 +27,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ffmpeg',type=Path,required=True)
     parser.add_argument('--final', action='store_true', help='package the 256-atom final render')
+    parser.add_argument('--run-label', type=parse_run_label, help='label used to prepare the final animation')
     args=parser.parse_args()
-    folder=ROOT/'renders'/('final_sampling_tradeoff_v1' if args.final else 'prototype')
+    if args.run_label is not None and not args.final:
+        parser.error('--run-label requires --final')
+    run_label = args.run_label or DEFAULT_RUN_LABEL
+    folder = final_render_folder(run_label) if args.final else ROOT/'renders/prototype'
     meta=json.loads((folder/'animation.json').read_text())
-    input_path, assets, report_path = animation_paths(args.final, meta['seed'])
+    if args.final and meta.get('run_label', DEFAULT_RUN_LABEL) != run_label:
+        raise ValueError('Prepared animation run label does not match --run-label')
+    input_path, assets, report_path = animation_paths(args.final, meta['seed'], run_label)
     source_hash = sha256_file(input_path)
     if args.final and source_hash != meta['reference_sha256']:
         raise ValueError('Final trajectory differs from the prepared animation source')
@@ -83,6 +90,7 @@ def main():
             'sha256':{name:hashlib.sha256((assets/name).read_bytes()).hexdigest() for name in ['sampling_comparison.gif','sampling_comparison.mp4','comparison_poster.png']}}
     if args.final:
         report.update({
+            'run_label': run_label,
             'atoms': header['atoms'], 'seed': header['seed'], 'dt': header['dt'],
             'reference_sha256': source_hash,
             'display_steps': meta['display_steps'], 'snapshot_steps': meta['snapshot_steps'],

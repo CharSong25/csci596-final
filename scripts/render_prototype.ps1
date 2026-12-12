@@ -1,4 +1,9 @@
-param([string]$VmdExe, [switch]$Final)
+param(
+    [string]$VmdExe,
+    [switch]$Final,
+    [ValidatePattern('\A[A-Za-z0-9][A-Za-z0-9_-]*\z')]
+    [string]$RunLabel = 'full'
+)
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if (-not $VmdExe) {
@@ -9,7 +14,17 @@ if (-not (Test-Path -LiteralPath $VmdExe)) { throw 'Pass -VmdExe with the instal
 $vmdHome = Split-Path -Parent $VmdExe
 $renderName = if ($Final) { 'final_sampling_tradeoff_v1' } else { 'prototype' }
 $renderRoot = Join-Path $repoRoot "renders/$renderName"
+if ($PSBoundParameters.ContainsKey('RunLabel') -and -not $Final) {
+    throw '-RunLabel requires -Final.'
+}
+if ($Final -and $RunLabel -cne 'full') {
+    $renderRoot = Join-Path $renderRoot $RunLabel
+}
 $meta = Get-Content -LiteralPath (Join-Path $renderRoot 'animation.json') -Raw | ConvertFrom-Json
+if ($Final) {
+    $preparedLabel = if ($null -ne $meta.run_label) { $meta.run_label } else { 'full' }
+    if ($preparedLabel -cne $RunLabel) { throw 'Prepared animation run label does not match -RunLabel.' }
+}
 $env:VMDDIR = $vmdHome
 $env:TCL_LIBRARY = Join-Path $vmdHome 'scripts/tcl8.5'
 $env:TK_LIBRARY = Join-Path $vmdHome 'scripts/tk8.5'
