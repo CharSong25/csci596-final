@@ -11,7 +11,10 @@ How much kinetic-energy information do we lose when we save fewer molecular dyna
 | Save every | File size (MiB) | Storage saved | System-wide mean kinetic-energy error | Peak shortfall P90 | Hold RMSE (LJ) | Linear RMSE (LJ) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 step | 71.27 | 0.00% | 0.0000% | 0.00% | 0.0000 | 0.0000 |
+| 5 steps | 14.26 | 80.00% | 0.0031% | 2.49% | 0.1461 | 0.0280 |
 | 10 steps | 7.13 | 90.00% | 0.0093% | 9.08% | 0.2970 | 0.0980 |
+| 25 steps | 2.85 | 95.99% | 0.1021% | 26.59% | 0.5576 | 0.3281 |
+| 50 steps | 1.43 | 97.99% | 0.2011% | 39.24% | 0.6963 | 0.5078 |
 | 100 steps | 0.72 | 98.99% | 0.2882% | 51.33% | 0.7780 | 0.6295 |
 
 Saving every 100 steps gave an average error of **0.2882%** in the system-wide mean. Across the tested seeds and offsets, the median error in individual atoms' time-averaged kinetic energies averaged **7.17%**. [Per-atom mean errors and offset checks](results/final_sampling_tradeoff_v1/full/README.md#supplementary-checks)
