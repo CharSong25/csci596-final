@@ -4,7 +4,7 @@ The complete experiment finished locally with **6 reference trajectories, 96 sam
 
 ## Main timestep
 
-| Output interval (LJ time) | Storage saved | Sample mean error | Peak shortfall P90 | Hold RMSE (LJ) | Linear RMSE (LJ) |
+| Output interval (LJ time) | Storage saved | System-wide sample mean error | Peak shortfall P90 | Hold RMSE (LJ) | Linear RMSE (LJ) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.005 | 0.00% | 0.0000% | 0.00% | 0.0000 | 0.0000 |
 | 0.025 | 80.00% | 0.0031% | 2.49% | 0.1461 | 0.0280 |
@@ -16,6 +16,35 @@ The complete experiment finished locally with **6 reference trajectories, 96 sam
 Each row averages sampling offsets within each seed and then averages the three seeds equally. P90 is computed across atoms within each condition before averaging. For interval 0.500, the individual main-run conditions span **0.0350–0.6816%** mean error and **49.79–53.96%** peak shortfall P90.
 
 At the finer timestep, the P90 values for physical intervals 0.050 and 0.500 were **9.28%** and **51.93%**, compared with **9.08%** and **51.33%** at the main timestep. Storage savings at each timestep use that timestep's own dense reference size. Linear interpolation reduced RMSE in all 93 sparse conditions. The three fully sampled main-timestep controls had zero error with both reconstruction methods. Peak shortfall uses the same saved values for both methods.
+
+## Supplementary checks
+
+Both checks reuse the three dense references at timestep 0.005 and the same LJ time window of 5–25. They subsample those trajectories in memory.
+
+### System-wide and per-atom mean errors
+
+The system-wide metric compares one mean over all atoms and times. For the per-atom metrics, compute each atom's relative error against its own dense time average, then take the median and P90 across the 256 atoms. The table averages the original three offsets within each seed and then weights the three seeds equally.
+
+| Relative error | Save every 10 steps | Save every 100 steps |
+| --- | ---: | ---: |
+| System-wide mean kinetic energy | 0.0093% | 0.2882% |
+| Per-atom mean kinetic energy, median | 0.0750% | 7.17% |
+| Per-atom mean kinetic energy, P90 | 0.1905% | 16.77% |
+
+Individual atom means can differ substantially from their references even when the system-wide mean is close. Averaging over atoms lets errors in opposite directions offset one another.
+
+### Sensitivity to the sampling offset
+
+For each stride, every possible starting offset was evaluated for each of the three seeds. The range shows the smallest and largest per-condition P90 peak shortfall across the seed and offset combinations.
+
+| Save every | All-offset conditions | Peak shortfall P90, original offsets | Peak shortfall P90, all offsets | Observed range, all offsets |
+| --- | ---: | ---: | ---: | ---: |
+| 10 steps | 30 | 9.08% | 8.87% | 7.77–10.55% |
+| 100 steps | 300 | 51.33% | 51.23% | 46.95–55.32% |
+
+Across all tested offsets, the 100-step schedule shows much larger peak shortfalls. The conditions reuse the same three trajectories and measure sensitivity to sampling phase within those runs.
+
+See the [per-condition CSV](sampling_offset_metrics.csv) and [summary](sampling_offset_summary.json). With the dense trajectories available, regenerate the tables using [analyze_sampling_offsets.py](../../../scripts/analyze_sampling_offsets.py). Run `python scripts/analyze_sampling_offsets.py --run-label local_full` for an experiment saved under the label `local_full`. The command defaults to the published `full` run if no label is supplied. The CSV and JSON express errors as fractions.
 
 ## Figures
 

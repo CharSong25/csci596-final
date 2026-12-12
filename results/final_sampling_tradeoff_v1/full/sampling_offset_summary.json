@@ -1,0 +1,118 @@
+{
+  "dt": 0.005,
+  "analysis_window": {
+    "start_time": 5.0,
+    "end_time": 25.0,
+    "endpoints": "inclusive",
+    "evaluation_grid": "each_reference_native_timestep",
+    "selection": "fixed_observation_window_not_claimed_equilibrium"
+  },
+  "units": "relative error fractions",
+  "aggregation": "average offsets within each seed, then weight seeds equally",
+  "intervals": {
+    "10": {
+      "original_offsets": {
+        "conditions": 9,
+        "metrics": {
+          "system_mean_relative_error": {
+            "mean": 9.32503247163972e-05,
+            "min": 3.6756238885297974e-06,
+            "max": 0.00019429417053816738
+          },
+          "atom_mean_error_median": {
+            "mean": 0.0007500043105471664,
+            "min": 0.0003959490378915005,
+            "max": 0.0010061997832916504
+          },
+          "atom_mean_error_p90": {
+            "mean": 0.0019051206887609584,
+            "min": 0.0009789756953174885,
+            "max": 0.0025304514796558857
+          },
+          "peak_shortfall_p90": {
+            "mean": 0.09077198129798546,
+            "min": 0.0829328041775608,
+            "max": 0.0986595978676423
+          }
+        }
+      },
+      "all_offsets": {
+        "conditions": 30,
+        "metrics": {
+          "system_mean_relative_error": {
+            "mean": 7.98511674838802e-05,
+            "min": 2.7426401992126222e-06,
+            "max": 0.00019429417053816738
+          },
+          "atom_mean_error_median": {
+            "mean": 0.0006677059803045023,
+            "min": 0.0003959490378915005,
+            "max": 0.0010061997832916504
+          },
+          "atom_mean_error_p90": {
+            "mean": 0.0017359081165346708,
+            "min": 0.0009789756953174885,
+            "max": 0.0025304514796558857
+          },
+          "peak_shortfall_p90": {
+            "mean": 0.08868738638784483,
+            "min": 0.07767577698807099,
+            "max": 0.10554315835588729
+          }
+        }
+      }
+    },
+    "100": {
+      "original_offsets": {
+        "conditions": 9,
+        "metrics": {
+          "system_mean_relative_error": {
+            "mean": 0.002882495454607532,
+            "min": 0.00035009401572498535,
+            "max": 0.006816498176183009
+          },
+          "atom_mean_error_median": {
+            "mean": 0.07168992416568322,
+            "min": 0.06540549529633549,
+            "max": 0.07725976219698474
+          },
+          "atom_mean_error_p90": {
+            "mean": 0.16772963330551235,
+            "min": 0.15968897772336035,
+            "max": 0.17714213776523416
+          },
+          "peak_shortfall_p90": {
+            "mean": 0.5133482097829931,
+            "min": 0.49785717426830456,
+            "max": 0.5396021959334991
+          }
+        }
+      },
+      "all_offsets": {
+        "conditions": 300,
+        "metrics": {
+          "system_mean_relative_error": {
+            "mean": 0.004046498691619783,
+            "min": 6.8963049608176804e-06,
+            "max": 0.011253967605106637
+          },
+          "atom_mean_error_median": {
+            "mean": 0.07015457720011725,
+            "min": 0.05687726838081864,
+            "max": 0.08237399662511026
+          },
+          "atom_mean_error_p90": {
+            "mean": 0.16733108463527493,
+            "min": 0.14080275211227056,
+            "max": 0.19233494287524433
+          },
+          "peak_shortfall_p90": {
+            "mean": 0.5122996057062434,
+            "min": 0.4695442493209856,
+            "max": 0.5531897473494107
+          }
+        }
+      }
+    }
+  }
+}
