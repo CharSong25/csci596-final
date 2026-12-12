@@ -27,6 +27,8 @@ The course code supplies the solver. This project adds per-atom export, sampling
 
 ## 256-Atom VMD Animation
 
+⏱ **Playback: 0:00–0:06 per loop** · [Open the MP4 player to see elapsed time](https://cdn.jsdelivr.net/gh/CharSong25/csci596-final@e2ce63b2af6d8716dfc63fbcad02f58367d15ca2/assets/final_sampling_tradeoff_v1/sampling_comparison.mp4)
+
 ![256-atom simulation at three trajectory output intervals](assets/final_sampling_tradeoff_v1/sampling_comparison.gif)
 
 The panels show the same trajectory from LJ time 5 to 7 (seed 13597, timestep 0.005), with snapshots saved every 1, 10, or 100 steps. They share one camera, kinetic-energy color scale, and timeline. Each panel holds the latest saved positions and energies until its next snapshot.
