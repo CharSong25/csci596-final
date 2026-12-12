@@ -31,6 +31,14 @@ Vector figures: [Storage tradeoff](../../../assets/final_sampling_tradeoff_v1/sa
 
 Regenerate the figures from the saved summary by running `python scripts/plot_final_study.py` from the repository root with the Python dependencies installed.
 
+### A peak between saved snapshots
+
+![Single-atom kinetic energy with a dense reference, saved samples, previous-value hold, and linear interpolation](../../../assets/final_sampling_tradeoff_v1/final_atom_energy_trace.png)
+
+In the 100-step, zero-offset schedule for seed 13597, atom index 87 reached **3.32 LJ** at time **22.965 LJ**. The surrounding saved values were **0.71 LJ** at time 22.5 and **2.17 LJ** at time 23.0. The hold and the line between those points both miss the reference maximum. The atom was selected by its peak shortfall closest to the median for this schedule over the full analysis window.
+
+[Vector figure](../../../assets/final_sampling_tradeoff_v1/final_atom_energy_trace.svg). With the recorded full-run trajectories available, run `python scripts/plot_atom_trace.py` to regenerate the figure. For a full run generated under a different label, use `--run-label local_full --output build/local_full_figures` with the actual run label.
+
 ## VMD animation
 
 ![VMD preview of the 256-atom trajectory at three output intervals](../../../assets/final_sampling_tradeoff_v1/sampling_comparison.gif)
